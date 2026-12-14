@@ -12,22 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "afd688bbf65e0014b738030a71ad44e5fe50c831b62998f81cb28ffbdb62b713",
-      "source": {
-        "revision": "1b5731941f844e0b62d09cad3c10b89b61fe2cbb",
-        "path": "README.md",
-        "sha256": "9569c71ae50bbe7e3ed683c95a8370b00346e43aa3151e96bbbd30aad9ce877b",
-        "authors": [
-          "S. A. Burr",
-          "Paul Erdős",
-          "R. J. Faudree",
-          "C. C. Rousseau",
-          "R. H. Schelp"
-        ],
-        "locator": "Section 4, opening paragraph, pp. 88–89, beginning “There is still much more which could be known”.\n第 4 节第 88–89 页开头一段，讨论四圈对星图 Ramsey 数的渐近行为。",
-        "prior_credit": "The five authors state the conjecture in terms of minimum degree and as an equivalent Ramsey bound. Paul Erdős offered a prize for a proof or disproof. Thomas D. Parsons proved the general upper bound and exact values at prime-power squares and their successors. The five authors established a lower bound via prime gaps. Luis Boza obtained further exact values and inequalities in the 2026 revision.\n\n五位作者以最小度和等价的 Ramsey 数上界陈述此猜想。Paul Erdős 为证明或否证设奖。Thomas D. Parsons 给出一般上界，并求出素数幂的平方及其后一项的精确值。五位作者用素数间隙给出下界。Luis Boza 在 2026 年修订稿中给出更多精确值和不等式。"
-      },
       "reading": {
         "en": {
           "statement": "Is it true that for every real number $c>0$ there are infinitely many positive integers $n$ such that\n\n$$f(n)\\le n+\\sqrt n-c?$$",
@@ -39,7 +23,47 @@
           "title": "Burr、Erdős、Faudree、Rousseau 与 Schelp 的四圈对星图 Ramsey 数差额猜想",
           "value": "该命题询问 Ramsey 数低于叶子数与其平方根之和的差额，能否在无穷多个下标上达到任意给定的常数。否证会给出一个最终成立、误差为固定常数的下界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=0 不在集合内，对无限性等价性无影响。c=0 和负常数的命题可由任一更大的正阈值得到。等号是否允许由统一平移常数解决。",
+        "correspondence": {
+          "conclusion": "正向结论对每个 c>0 给出无限多个 n，使 f(n)≤n+√n−c。否定方向等价于某个固定 c>0 和截止点之后，对每个 n 都有 f(n)>n+√n−c。",
+          "correspondence": "c 与 c+1 的替换消除严格性差异。对固定宿主阶 N 和叶子数 m，避开蓝星等价于红图最小度至少 N−m。取整和更换下标只造成有界误差，详见 audit 的两向推导。",
+          "definitions": "对每个叶子数 n，四圈是 cycleGraph 4，星图是两部为 Fin 1、Fin n 的完全二部图。Fin N 上的 G 与 Gᶜ 编码完全图红蓝边，IsContained 表示普通子图，sInf 取最小可行 N。",
+          "hypotheses": "c 是任意给定的正实数，n 是大于零的自然数。星图有 n 片叶子及一个中心。定义对每个 Fin N 上的简单图取全称量词。",
+          "reviewer": "site-review-xP5vU_DBrHrrJIropZGuC6bbRW0-5H98uKxnJ-qdm1w",
+          "scope": "条目仅收录第 4 节开头的无界常数差额这一独立猜想。E552 的一般精确值问题和第 4 节的相邻项相等、密度与增量上界各有不同量词和结论。",
+          "source_statement": "1989 年原文第 4 节开头先以最小度陈述猜想，继而写下 f(m) < m+√m−c′ 无穷多次。Erdős Problems 552 的第二问明确写成每个正 c 有无穷多个 n 满足弱不等式。https://users.renyi.hu/~p_erdos/1989-32.pdf#page=10"
+        },
+        "dependencies": "冻结目标只导入 Mathlib，并在本文件定义 Ramsey 数和目标命题。已核对实际字节与同修订管理记录。题仓 CI 负责 elaboration 和未来证明或否证的正式验收。",
+        "domains": "常数 c 及平方根不等式在实数中。叶子数 n、宿主阶 N 和 Ramsey 数在自然数中。红蓝宿主图是无环且无重边的完全图的两种边色。",
+        "evidence": {
+          "audit_sha256": "4a65a254b01f949bfdf382ec16192d86428da3e5b95e6975161d2c8fbdfeb0f2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "365dcebe21ed3a2e113a41eaa88a3391181f3d1640666daa2c7ab08e701651f3"
+        },
+        "nonvacuity": "全蓝染色表明 N≤n 时没有所需副本。有限 Ramsey 定理对足够大的 N 给出阶数 max(4,n+1) 的同色团，保证自然数下确界所用集合非空。",
+        "preparer": "site-publication-1b5731941f844e0b62d09cad3c10b89b61fe2cbb",
+        "reviewer": "site-review-xP5vU_DBrHrrJIropZGuC6bbRW0-5H98uKxnJ-qdm1w",
+        "source_sha256": "9569c71ae50bbe7e3ed683c95a8370b00346e43aa3151e96bbbd30aad9ce877b",
+        "target_digest": "afd688bbf65e0014b738030a71ad44e5fe50c831b62998f81cb28ffbdb62b713"
+      },
+      "source": {
+        "authors": [
+          "S. A. Burr",
+          "Paul Erdős",
+          "R. J. Faudree",
+          "C. C. Rousseau",
+          "R. H. Schelp"
+        ],
+        "locator": "Section 4, opening paragraph, pp. 88–89, beginning “There is still much more which could be known”.\n第 4 节第 88–89 页开头一段，讨论四圈对星图 Ramsey 数的渐近行为。",
+        "path": "README.md",
+        "prior_credit": "The five authors state the conjecture in terms of minimum degree and as an equivalent Ramsey bound. Paul Erdős offered a prize for a proof or disproof. Thomas D. Parsons proved the general upper bound and exact values at prime-power squares and their successors. The five authors established a lower bound via prime gaps. Luis Boza obtained further exact values and inequalities in the 2026 revision.\n\n五位作者以最小度和等价的 Ramsey 数上界陈述此猜想。Paul Erdős 为证明或否证设奖。Thomas D. Parsons 给出一般上界，并求出素数幂的平方及其后一项的精确值。五位作者用素数间隙给出下界。Luis Boza 在 2026 年修订稿中给出更多精确值和不等式。",
+        "revision": "1b5731941f844e0b62d09cad3c10b89b61fe2cbb",
+        "sha256": "9569c71ae50bbe7e3ed683c95a8370b00346e43aa3151e96bbbd30aad9ce877b"
+      },
+      "state": "ready",
+      "target_digest": "afd688bbf65e0014b738030a71ad44e5fe50c831b62998f81cb28ffbdb62b713"
     }
   }
 }
