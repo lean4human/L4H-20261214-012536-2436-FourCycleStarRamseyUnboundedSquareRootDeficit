@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "当 n=1 时星图为一条边。当 n=4 时星图仍有五个顶点，和四圈的阶不同。",
+      "clause": "en-graphs",
+      "conclusion": "图型参数 n 是叶子数。星图总顶点数 n+1 由 Fin 1 与 Fin n 的不交并得到。",
+      "definitions": "cycleGraph 4 是四顶点循环。completeBipartiteGraph 的两部大小始终分别为 1 和 n，中心与每片叶子相邻。",
+      "dependencies": "Mathlib 的 SimpleGraph.cycleGraph 和 completeBipartiteGraph 提供两个有限图型。",
+      "hypotheses": "该子句仅定义图型。n 的正性来自最终的无穷集合，染色没有额外限制。",
+      "nonvacuity": "两个图型均为实际有限图。完备图中可将需要的圈边或星边设为相应颜色。",
+      "quantifiers": "两种图型在给定叶子数 n 后固定。对红图的全称量词位于 Ramsey 数定义内，所需副本在各次染色中可分别选取。",
+      "scope_and_credit": "1989 年原文第 4 节明确写 f(n)=r(C₄,K₁,ₙ)，物件与 E552 第二问相同。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 的星图有两个顶点。定义在 n=0 仍可表达单顶点图，但题面的集合明确排除了它。",
+      "clause": "zh-graphs",
+      "conclusion": "红色目标对应循环图，蓝色目标对应指定叶子数的星图，两者均通过图包含表达。",
+      "definitions": "星图由一个中心顶点和 n 个不同的叶子构成。Lean 的完全二部图只在两部之间连边。",
+      "dependencies": "该对应只用固定 Target.lean 的两个 Mathlib 图构造及图补，图型不依赖外部声明。",
+      "hypotheses": "中文「共 n+1 个顶点」说明星图阶数。题面单独要求 n 为正整数。",
+      "nonvacuity": "两个图型的阶数固定且可达。取足够大的完全图时可应用有限 Ramsey 定理。",
+      "quantifiers": "中文的「有 n 个叶子」把全称常数之后选出的 n 用作星图参数，四圈始终固定为四顶点。",
+      "scope_and_credit": "中文中的「圈」「叶子」「顶点」分别保留原文的 C₄、星图参数和总顶点数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N≤n 时全蓝染色避开两种副本。N=0 不属于候选集，并且非空性保证 sInf 取到真正的最小值。",
+      "clause": "en-ramsey",
+      "conclusion": "自然数 sInf 对非空集合给出最小值，所以 fourCycleStarRamsey 是原文的 Ramsey 数。",
+      "definitions": "任意红蓝边染色唯一对应红边图 G 与补图 Gᶜ，且 Fin N 上的图已覆盖所有 N 阶情形至重标号。",
+      "dependencies": "固定 Formal Conjectures 的 graphRamsey 定义逐项采用同一个自然数下确界和颜色析取。本站定义已将它展开。",
+      "hypotheses": "N 要满足对每种染色的析取性质。每次允许任一颜色给出所需副本。",
+      "nonvacuity": "有限二色 Ramsey 定理在足够大的完全图上保证至少一个颜色含有阶数达 max(4,n+1) 的同色团，所以候选集非空。",
+      "quantifiers": "给定 n 后取所有满足性质的自然数 N 的最小值。对每个 N，定义检查 Fin N 上的每个简单图 G。",
+      "scope_and_credit": "1989 年扫描版第 1 节定义 Ramsey 数，第 4 节复用该定义研究星图差额。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "含弦红四圈也是红色副本。全红 K₄ 含有四圈，依然满足红色析取支。",
+      "clause": "zh-ramsey",
+      "conclusion": "sInf 给出最小可行阶数。对应的两种单色副本分别出现在红边图和蓝边补图。",
+      "definitions": "G 只记录红边，Gᶜ 记录不同顶点间的其余边。IsContained 采用保持边的单射表达普通子图。",
+      "dependencies": "Mathlib 的图补和 IsContained 对应红蓝两色和普通子图。自然数 sInf 负责取最小阶数。",
+      "hypotheses": "完全图的阶数是自然数。只有叶子数 n 的正性进入最终猜想，未对染色作结构限制。",
+      "nonvacuity": "有限 Ramsey 定理保证可行阶数存在。在过小阶数，全蓝染色可避开顶点数大于 N 的星图。",
+      "quantifiers": "中文的「任意」约束每种染色，「或」位于染色全称量词内部，因此副本类型可以随染色变。",
+      "scope_and_credit": "中文保留原文两种颜色与两种图的对应，和论文第 1 节的 Ramsey 数及第 4 节记号一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "红色 K₄ 尽管多出两条弦仍含四圈。蓝色 Kₙ₊₁ 也仍含具有 n 片叶子的星。",
+      "clause": "ordinary-subgraphs",
+      "conclusion": "四圈任意四条循环边全红即构成所需红副本，蓝星只要求中心与每片叶子之间的边为蓝。",
+      "definitions": "IsContained 见证是单射图同态。它要求图型的边对应宿主的边，允许宿主在对应顶点间有额外边。",
+      "dependencies": "使用 Mathlib 的 SimpleGraph.IsContained 和注入式图同态语义，图型构造本身没有额外条件。",
+      "hypotheses": "题面无需对弦的颜色设条件。星图的叶子之间也允许额外的蓝边。",
+      "nonvacuity": "取足够大的宿主阶，有限二色 Ramsey 定理保证每次染色出现足够大的同色团，团可容纳所需普通子图。",
+      "quantifiers": "每种固定染色里的副本各自以一个顶点单射存在见证，红圈和蓝星不需要同时存在。",
+      "scope_and_credit": "普通子图是 Burr 等人图 Ramsey 数的约定。Boza 第 1 节也明确以子图同构定义包含。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "去掉 n=0 只删一个元素。只要求正的 c 也足以覆盖原文的所有常数，因为正阈值的任何见证也适用于更小阈值。",
+      "clause": "en-quantifiers",
+      "conclusion": "一次证明需给出每个正实常数对应的无限多个下标。不同常数的下标可以重合。",
+      "definitions": "Set.Infinite 对满足谓词的自然数集合断言无限性，等价于在每个自然数截止点之后仍有满足条件的下标。",
+      "dependencies": "这里只用自然数的有序结构、实数正性和 Set.Infinite。已知计算值均未进入假设。",
+      "hypotheses": "正实数条件以 0 < c 引入蕴含。集合成员条件 0 < n 把星图参数限制为正整数。",
+      "nonvacuity": "正实数含任意大的正整数。无限性要求无界下标，单个见证或有限的表格无法满足。",
+      "quantifiers": "外层任取实数 c 并要求其为正。每个固定 c 各有一个由界和正性筛出的无限集合。",
+      "scope_and_credit": "保留 1989 年第 4 节的每个常数和无穷多下标，E552 第二问也明确写了 c>0。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 自然数中的零被集合条件排除。对非正常数，可沿用任一更大的正阈值的见证。",
+      "clause": "zh-quantifiers",
+      "conclusion": "对于给定 c 和任意下标界都需存在更大的合格 n。否证则固定某个 c，给出最终成立的严格反向界。",
+      "definitions": "自然数谓词集合同时检查 n 的正性与随后的实数不等式。集合在自然数中无限当且仅当无界。",
+      "dependencies": "目标在实数和自然数两个标准对象上闭合。它由 Set.Infinite、正性与下一子句的界组成。",
+      "hypotheses": "中文明确常数为正实数并要求下标为正整数，分别由蕴含前件和合取左部表达。",
+      "nonvacuity": "自然数中的无限集必有任意大的成员，有限多的验证下标无法满足中文「无穷多个」的请求。",
+      "quantifiers": "「每个」对应实数的全称量词，「都有」使各 c 分别取得无限的正整数集合。",
+      "scope_and_credit": "此处翻译的是 E552 的差额子问。1989 年原文紧接着提出相邻项相等、密度和增量上界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对某一 c 的等号允许进入集合。原文的严格小于可由在 c+1 处使用弱不等式推出，两种整体命题等价。",
+      "clause": "real-bound",
+      "conclusion": "Lean 与双语题面均陈述 f(n)≤n+√n−c。若该条件的无限性被否定，则存在常数使 f(n)>n+√n−c 最终成立。",
+      "definitions": "先把 Ramsey 数和自然数 n 转成实数，再取自然数 n 的实值平方根并在实数中减去 c。",
+      "dependencies": "Mathlib 的 Real.sqrt、自然数到实数的强制转换和实数减法保留原式。目标的正式 elaboration 和准入由题仓 CI 核验。",
+      "hypotheses": "n>0 保证平方根参数为正。没有取整或向上取整，c 也没有额外的整数限制。",
+      "nonvacuity": "界的误差是固定实常数。Parsons 的两个无限精确值族处于平方根基线之上，无法排除其他下标上有很大的正差额。",
+      "quantifiers": "在每个固定正实数 c 对应的自然数集合中，这条界是对每个被选下标 n 的成员条件。",
+      "scope_and_credit": "1989 年第 4 节写严格形式，E552 第二问写弱形式。Boza v2 注 12 的向上取整下界只验证到 n=82。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "365dcebe21ed3a2e113a41eaa88a3391181f3d1640666daa2c7ab08e701651f3",
+  "repository": "lean4human/L4H-20261214-012536-2436-FourCycleStarRamseyUnboundedSquareRootDeficit",
+  "reviewer_operation": "site-review-xP5vU_DBrHrrJIropZGuC6bbRW0-5H98uKxnJ-qdm1w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "核读 1989 年扫描版第 4 节印刷页 88–89 的开头一段。对固定宿主阶 N 与叶子数 m，红图 G 无四圈且蓝色补图无星，等价于存在 N 阶无四圈图且其最小度至少 N−m，因为补图最大度此时至多 m−1。Ramsey 性质随宿主阶单调，可通过限制到任一较小顶点子集看出，故所有达到该最小度的 N 阶图均含四圈等价于 f(m)≤N。由最小度原问推出冻结形式时，对于目标常数 d>0，在原问取 c=d+2。对足够大的合格 N，令 k=⌈√N−c⌉、m=N−k，则 f(m)≤N。由 0<k≤√N 得 √N−√m<1，且 k≤√N−d−1，所以 N≤m+√m−d，所得 m 无界。反向取任意 c>0 和满足 f(m)≤m+√m−c 的无界 m，令 N=f(m)≥m+1，则 N−m≤√N−c，N 也无界，满足原问的最小度结论。原文严格不等式与冻结弱不等式在任意正阈值下可用 c+1 互推，非正阈值由正阈值覆盖。否证给出某个固定正 c 使合格自然数集合有限，等价于从某个截止点起 f(n)>n+√n−c。原文的相邻项子问和索引的全值求解均无需附加到这个闭合目标中。https://users.renyi.hu/~p_erdos/1989-32.pdf#page=10",
+  "source_digest": "9569c71ae50bbe7e3ed683c95a8370b00346e43aa3151e96bbbd30aad9ce877b",
+  "target_id": "proposition"
+}

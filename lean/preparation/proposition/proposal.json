@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $C_4$ be the cycle on four vertices and let $S_n=K_{1,n}$ be the star with $n$ leaves and $n+1$ vertices.",
+      "id": "en-graphs",
+      "lean_fragment": "SimpleGraph.IsContained (SimpleGraph.cycleGraph 4) G ∨\n      SimpleGraph.IsContained (completeBipartiteGraph (Fin 1) (Fin n)) Gᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设 $C_4$ 为四个顶点组成的圈，$S_n=K_{1,n}$ 为有 $n$ 个叶子、共 $n+1$ 个顶点的星图。",
+      "id": "zh-graphs",
+      "lean_fragment": "SimpleGraph.IsContained (SimpleGraph.cycleGraph 4) G ∨\n      SimpleGraph.IsContained (completeBipartiteGraph (Fin 1) (Fin n)) Gᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $f(n)=R(C_4,S_n)$ for the least $N$ such that every red–blue edge coloring of the complete graph $K_N$ contains a red copy of $C_4$ or a blue copy of $S_n$.",
+      "id": "en-ramsey",
+      "lean_fragment": "sInf {N : ℕ | ∀ G : SimpleGraph (Fin N),\n    SimpleGraph.IsContained (SimpleGraph.cycleGraph 4) G ∨\n      SimpleGraph.IsContained (completeBipartiteGraph (Fin 1) (Fin n)) Gᶜ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "记 $f(n)=R(C_4,S_n)$ 为满足以下条件的最小整数 $N$。完全图 $K_N$ 的任意红蓝边染色都含有红色的 $C_4$ 或蓝色的 $S_n$。这里的副本是普通子图，红色四圈可以有红色的弦。",
+      "id": "zh-ramsey",
+      "lean_fragment": "sInf {N : ℕ | ∀ G : SimpleGraph (Fin N),\n    SimpleGraph.IsContained (SimpleGraph.cycleGraph 4) G ∨\n      SimpleGraph.IsContained (completeBipartiteGraph (Fin 1) (Fin n)) Gᶜ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Copies are ordinary subgraphs, so a red four-cycle may have red chords.",
+      "id": "ordinary-subgraphs",
+      "lean_fragment": "SimpleGraph.IsContained (SimpleGraph.cycleGraph 4) G ∨\n      SimpleGraph.IsContained (completeBipartiteGraph (Fin 1) (Fin n)) Gᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every real number $c>0$ there are infinitely many positive integers $n$ such that",
+      "id": "en-quantifiers",
+      "lean_fragment": "∀ c : ℝ, 0 < c →\n    Set.Infinite {n : ℕ | 0 < n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否对每个实数 $c>0$，都有无穷多个正整数 $n$ 满足",
+      "id": "zh-quantifiers",
+      "lean_fragment": "∀ c : ℝ, 0 < c →\n    Set.Infinite {n : ℕ | 0 < n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$f(n)\\le n+\\sqrt n-c?$$",
+      "id": "real-bound",
+      "lean_fragment": "(fourCycleStarRamsey n : ℝ) ≤ (n : ℝ) + Real.sqrt (n : ℝ) - c",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1b5731941f844e0b62d09cad3c10b89b61fe2cbb",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the deficit conjecture as a closed Lean proposition. A proof gives arbitrarily large leaf counts for each positive deficit. A disproof gives an eventual lower bound with a fixed additive error.",
+      "credit": "Burr, Erdős, Faudree, Rousseau and Schelp posed the conjecture in 1989, and Erdős offered a prize. Parsons proved a general upper bound and exact values at prime-power squares and their successors. The five authors related a lower bound to prime gaps, and Luis Boza obtained additional exact values and bounds.",
+      "motivation": "How far can the four-cycle versus star Ramsey number fall below the number of star leaves plus its square root? The conjecture asks whether every fixed deficit is reached at arbitrarily large leaf counts.",
+      "statement": "Is it true that for every real number $c>0$ there are infinitely many positive integers $n$ such that\n\n$$f(n)\\le n+\\sqrt n-c?$$",
+      "title": "The Burr–Erdős–Faudree–Rousseau–Schelp conjecture on deficits in four-cycle versus star Ramsey numbers"
+    },
+    "zh": {
+      "contribution": "冻结目标将差额猜想写成闭合 Lean 命题。证明须对任意正差额给出无界的叶子数。否证须给出一个具有固定加法误差且最终成立的下界。",
+      "credit": "Burr、Erdős、Faudree、Rousseau 与 Schelp 于 1989 年提出猜想，Erdős 为证明或否证设奖。Parsons 给出一般上界及素数幂平方和后一项的精确值。五位作者把下界与素数间隙联系起来，Luis Boza 又求得若干精确值和界。",
+      "motivation": "四圈对星图的 Ramsey 数可以比叶子数与其平方根之和低多少？这个猜想问，任给一个正差额，是否存在任意大的叶子数使实际差额至少达到给定值。",
+      "statement": "是否对每个实数 $c>0$，都有无穷多个正整数 $n$ 满足\n\n$$f(n)\\le n+\\sqrt n-c?$$",
+      "title": "Burr、Erdős、Faudree、Rousseau 与 Schelp 的四圈对星图 Ramsey 数差额猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-012536-2436-FourCycleStarRamseyUnboundedSquareRootDeficit",
+  "review_scope": {
+    "boundary_cases": "n=0 不在集合内，对无限性等价性无影响。c=0 和负常数的命题可由任一更大的正阈值得到。等号是否允许由统一平移常数解决。",
+    "correspondence": {
+      "conclusion": "正向结论对每个 c>0 给出无限多个 n，使 f(n)≤n+√n−c。否定方向等价于某个固定 c>0 和截止点之后，对每个 n 都有 f(n)>n+√n−c。",
+      "correspondence": "c 与 c+1 的替换消除严格性差异。对固定宿主阶 N 和叶子数 m，避开蓝星等价于红图最小度至少 N−m。取整和更换下标只造成有界误差，详见 audit 的两向推导。",
+      "definitions": "对每个叶子数 n，四圈是 cycleGraph 4，星图是两部为 Fin 1、Fin n 的完全二部图。Fin N 上的 G 与 Gᶜ 编码完全图红蓝边，IsContained 表示普通子图，sInf 取最小可行 N。",
+      "hypotheses": "c 是任意给定的正实数，n 是大于零的自然数。星图有 n 片叶子及一个中心。定义对每个 Fin N 上的简单图取全称量词。",
+      "reviewer": "site-review-xP5vU_DBrHrrJIropZGuC6bbRW0-5H98uKxnJ-qdm1w",
+      "scope": "条目仅收录第 4 节开头的无界常数差额这一独立猜想。E552 的一般精确值问题和第 4 节的相邻项相等、密度与增量上界各有不同量词和结论。",
+      "source_statement": "1989 年原文第 4 节开头先以最小度陈述猜想，继而写下 f(m) < m+√m−c′ 无穷多次。Erdős Problems 552 的第二问明确写成每个正 c 有无穷多个 n 满足弱不等式。https://users.renyi.hu/~p_erdos/1989-32.pdf#page=10"
+    },
+    "dependencies": "冻结目标只导入 Mathlib，并在本文件定义 Ramsey 数和目标命题。已核对实际字节与同修订管理记录。题仓 CI 负责 elaboration 和未来证明或否证的正式验收。",
+    "domains": "常数 c 及平方根不等式在实数中。叶子数 n、宿主阶 N 和 Ramsey 数在自然数中。红蓝宿主图是无环且无重边的完全图的两种边色。",
+    "nonvacuity": "全蓝染色表明 N≤n 时没有所需副本。有限 Ramsey 定理对足够大的 N 给出阶数 max(4,n+1) 的同色团，保证自然数下确界所用集合非空。",
+    "preparer": "site-publication-1b5731941f844e0b62d09cad3c10b89b61fe2cbb",
+    "reviewer": "site-review-xP5vU_DBrHrrJIropZGuC6bbRW0-5H98uKxnJ-qdm1w",
+    "source_sha256": "9569c71ae50bbe7e3ed683c95a8370b00346e43aa3151e96bbbd30aad9ce877b",
+    "target_digest": "afd688bbf65e0014b738030a71ad44e5fe50c831b62998f81cb28ffbdb62b713"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. A. Burr",
+      "Paul Erdős",
+      "R. J. Faudree",
+      "C. C. Rousseau",
+      "R. H. Schelp"
+    ],
+    "locator": "Section 4, opening paragraph, pp. 88–89, beginning “There is still much more which could be known”.\n第 4 节第 88–89 页开头一段，讨论四圈对星图 Ramsey 数的渐近行为。",
+    "path": "README.md",
+    "prior_credit": "The five authors state the conjecture in terms of minimum degree and as an equivalent Ramsey bound. Paul Erdős offered a prize for a proof or disproof. Thomas D. Parsons proved the general upper bound and exact values at prime-power squares and their successors. The five authors established a lower bound via prime gaps. Luis Boza obtained further exact values and inequalities in the 2026 revision.\n\n五位作者以最小度和等价的 Ramsey 数上界陈述此猜想。Paul Erdős 为证明或否证设奖。Thomas D. Parsons 给出一般上界，并求出素数幂的平方及其后一项的精确值。五位作者用素数间隙给出下界。Luis Boza 在 2026 年修订稿中给出更多精确值和不等式。",
+    "revision": "1b5731941f844e0b62d09cad3c10b89b61fe2cbb",
+    "sha256": "9569c71ae50bbe7e3ed683c95a8370b00346e43aa3151e96bbbd30aad9ce877b"
+  },
+  "source_digest": "9569c71ae50bbe7e3ed683c95a8370b00346e43aa3151e96bbbd30aad9ce877b",
+  "sources": {
+    "README.md": {
+      "sha256": "9569c71ae50bbe7e3ed683c95a8370b00346e43aa3151e96bbbd30aad9ce877b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def fourCycleStarRamsey (n : ℕ) : ℕ :=\n  sInf {N : ℕ | ∀ G : SimpleGraph (Fin N),\n    SimpleGraph.IsContained (SimpleGraph.cycleGraph 4) G ∨\n      SimpleGraph.IsContained (completeBipartiteGraph (Fin 1) (Fin n)) Gᶜ}\n\ndef wishpool_target_prop : Prop :=\n  ∀ c : ℝ, 0 < c →\n    Set.Infinite {n : ℕ | 0 < n ∧\n      (fourCycleStarRamsey n : ℝ) ≤ (n : ℝ) + Real.sqrt (n : ℝ) - c}\n",
+    "state": "preparing",
+    "target_digest": "afd688bbf65e0014b738030a71ad44e5fe50c831b62998f81cb28ffbdb62b713"
+  },
+  "target_id": "proposition"
+}
